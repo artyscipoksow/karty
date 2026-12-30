@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2340c4">
+<title>Karty Pokémon – moja kolekcja</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#141a33;--mute:#59607f;--line:#d9ddeb;--card:#f1f3fa;--blue:#2340c4;--red:#b3203a;--sun:#ffcf26;--pink:#fde2e4;--pinkink:#8f1a2d}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1330;--ink:#eef1ff;--mute:#a9b0d6;--line:#2f3768;--card:#191f49;--blue:#3a57e0;--red:#c2334b;--pink:#5a2430;--pinkink:#ffd6dc}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(14px,env(safe-area-inset-left))}
+
+.top{position:sticky;top:0;z-index:5;background:#2340c4;color:#fff;padding-top:env(safe-area-inset-top)}
+.arts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-block:8px}
+.arts button{border:0;background:none;color:#fff;border-radius:10px;padding:7px 2px;min-height:52px;font-weight:700;line-height:1.2}
+.arts small{display:block;font-weight:500;font-size:13px;font-variant-numeric:tabular-nums}
+.arts button[aria-pressed=true]{background:var(--sun);color:#1d1600}
+
+.sum{padding-block:22px 16px}
+.sum h1{font-size:clamp(26px,6vw,38px);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.bar{height:10px;border-radius:9px;background:var(--line);margin:14px 0 12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
+.nums{display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--mute);font-size:15px}
+.nums b{color:var(--ink);font-size:19px;font-variant-numeric:tabular-nums}
+
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tools input,.tools select{height:46px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;font-size:16px;width:100%}
+.tools input,.seg{grid-column:1/-1}
+.tools input::placeholder{color:var(--mute);opacity:1}
+.seg{display:grid;grid-template-columns:repeat(3,auto);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;border-radius:8px;min-height:42px;padding:0 4px;font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+@media(min-width:820px){.tools{grid-template-columns:1.3fr 1.7fr 1fr 1fr 1fr}.tools input,.seg{grid-column:auto}}
+@media(max-width:819px){#cur{grid-column:1/-1}}
+
+section{margin-top:30px}
+section>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-bottom:12px}
+h2{font-size:22px;line-height:1.2}
+section>header span{color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}
+section>header p{flex-basis:100%;color:var(--mute);font-size:15px;max-width:65ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}}
+.tile{background:var(--card);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:3px;font-size:13.5px;color:var(--mute);overflow-wrap:anywhere}
+.pic{display:block;border:0;padding:0;background:none;width:100%;margin-bottom:5px}
+.sp{display:block;width:100%;aspect-ratio:440/616;background:var(--line) no-repeat;background-size:300% 200%;border-radius:4.6%/3.3%;clip-path:inset(.6px round 4.6%/3.3%)}
+.tile h3{font-size:16px;line-height:1.2;color:var(--ink)}
+.no{color:var(--ink);font-weight:600}
+.pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px}
+.pr b{font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+.lg{font-size:11px;font-weight:700;border-radius:5px;padding:1px 5px;background:var(--line);color:var(--ink);align-self:center}
+.lg.jp{background:var(--pink);color:var(--pinkink)}
+.also{color:var(--ink)}
+.acts{margin-top:auto;padding-top:7px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.own{grid-column:1/-1;min-height:48px;border-radius:10px;border:2px solid var(--blue);background:var(--bg);color:var(--ink);font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px}
+.own::before{content:"";width:22px;height:22px;border:2px solid var(--blue);border-radius:6px;flex:none;font-size:17px;line-height:18px;text-align:center}
+.own[aria-pressed=true]{border-color:var(--line);color:var(--mute)}
+.own[aria-pressed=true]::before{content:"✓";background:var(--mute);border-color:var(--mute);color:var(--bg)}
+.cm{display:grid;place-items:center;min-height:44px;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;font-size:14px;text-decoration:none;text-align:center}
+.cm.jp{background:var(--red)}.cm:only-of-type{grid-column:1/-1}
+.tile.have .sp{filter:grayscale(1);opacity:.38}
+.tile.have h3,.tile.have .pr b,.tile.have .no,.tile.have .also{color:var(--mute);font-weight:500}
+.tile.have .cm{background:none;border:1px solid var(--line);color:var(--mute)}
+.empty{padding:36px 0;font-size:17px;color:var(--mute)}
+
+.end{margin-top:44px;border-top:1px solid var(--line);padding-block:26px 90px;display:grid;gap:26px}
+@media(min-width:820px){.end{grid-template-columns:1fr 1fr}}
+.end h2{margin-bottom:8px}.end p{color:var(--mute);max-width:62ch;margin-bottom:10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:48px;border-radius:10px;border:0;background:var(--blue);color:#fff;font-weight:700;padding:0 18px}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+#toast{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:480px;margin:auto;background:#141a33;color:#fff;border:1px solid #4a5390;border-radius:12px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:9;min-height:56px}
+#toast button{border:0;background:var(--sun);color:#1d1600;font-weight:700;border-radius:8px;min-height:44px;padding:0 16px}
+dialog{border:0;border-radius:16px;padding:12px;background:var(--bg);color:var(--ink);width:min(440px,94vw);max-height:94dvh}
+dialog::backdrop{background:rgb(8 12 40/.75)}
+dialog .btn{width:100%;margin-top:10px}
+dialog p{text-align:center;margin-top:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><nav class="wrap arts" id="arts" aria-label="Wybór ilustratora"></nav></div>
+<div class="wrap">
+  <div class="sum">
+    <h1 id="name"></h1>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="nums"><span><b id="nHave"></b> mam</span><span><b id="nVal"></b> wartość moich</span><span><b id="nMiss"></b> brakujące</span></div>
+  </div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Szukaj: nazwa, set, numer" aria-label="Szukaj kart">
+    <div class="seg" id="own" role="group" aria-label="Które karty pokazać">
+      <button type="button" data-v="all">Wszystkie</button><button type="button" data-v="miss">Ukryj posiadane</button><button type="button" data-v="have">Tylko moje</button>
+    </div>
+    <select id="era" aria-label="Seria"></select>
+    <select id="sort" aria-label="Sortowanie"><option value="date">Od najstarszych</option><option value="desc">Najdroższe</option><option value="asc">Najtańsze</option><option value="name">Nazwa A–Z</option></select>
+    <select id="cur" aria-label="Ceny do sum i sortowania"><option value="en">Sumy z cen EN</option><option value="jp">Sumy z cen JP</option></select>
+  </div>
+  <main id="list"></main>
+  <div class="end">
+    <div>
+      <h2>Kopia zaznaczeń</h2>
+      <p>Zaznaczenia są zapisane tylko w tej przeglądarce. Zapisz czasem kopię do pliku: przyda się po zmianie telefonu albo wyczyszczeniu danych przeglądarki.</p>
+      <div class="btns"><button class="btn" type="button" id="save">Zapisz kopię</button><button class="btn alt" type="button" id="load">Wczytaj kopię</button><button class="btn alt" type="button" id="install" hidden>Dodaj do ekranu głównego</button></div>
+      <input type="file" id="file" accept=".txt,.json,text/plain,application/json" hidden>
+      <p id="off" role="status" style="margin-top:12px"></p>
+    </div>
+    <div>
+      <h2>Ceny</h2>
+      <p id="info"></p>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status" hidden><span></span><button type="button">Cofnij</button></div>
+<dialog id="dlg" aria-label="Powiększona karta"><div id="dlgB"></div><button class="btn" type="button" id="dlgX">Zamknij</button></dialog>
+<script src="data.js"></script>
+<script>
+(()=>{
+const $=i=>document.getElementById(i),D=window.DATA,A=D.artists;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const eur=v=>v==null?'—':v.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const LS='karty-mam-v1',LP='karty-ustawienia-v1',known=new Set(),byId={};
+for(const a of A){a.all=a.g.flatMap(g=>g.l);for(const c of a.all){known.add(c.id);byId[c.id]=c}}
+let own=new Set(),canSave=true,p={a:'komiya',own:'all',cur:'en',sort:'date'};
+const read=()=>{try{own=new Set(JSON.parse(localStorage.getItem(LS)||'[]'))}catch(e){canSave=false}};
+read();
+try{Object.assign(p,JSON.parse(localStorage.getItem(LP)||'{}'))}catch(e){}
+const byHash=()=>A.find(a=>a.k===location.hash.slice(1));
+if(byHash())p.a=byHash().k;
+if(!A.some(a=>a.k===p.a))p.a=A[0].k;
+const cur=()=>A.find(a=>a.k===p.a);
+function store(){try{localStorage.setItem(LS,JSON.stringify([...own]));canSave=true}catch(e){canSave=false;toast('Ta przeglądarka nie zapisuje zaznaczeń. Otwórz stronę w Chrome, nie w trybie incognito.')}}
+function prefs(){try{localStorage.setItem(LP,JSON.stringify(p))}catch(e){}}
+const val=c=>c.a||p.cur==='jp'?c.jlo:c.lo;
+const sum=l=>l.reduce((s,c)=>s+(val(c)||0),0);
+
+const io='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){paint(e.target);io.unobserve(e.target)}}),{rootMargin:'700px 0px'}):null;
+const paint=el=>{el.style.backgroundImage=`url(${D.sheets[Math.floor(el.dataset.i/6)]})`};
+function sp(c){const j=c.i%6;return `<span class="sp" data-i="${c.i}" role="img" aria-label="${esc(c.n+', '+c.s)}" style="background-position:${j%3*50}% ${Math.floor(j/3)*100}%"></span>`}
+function price(l,cls,lo,tr,ap,none){return `<div class="pr"><span class="lg ${cls}">${l}</span>${lo==null?`<span>${none}</span>`:`<b>${ap?'≈ ':''}${eur(lo)}</b><span>${tr==null?'':'trend '+eur(tr)}</span>`}</div>`}
+function tile(c){const h=own.has(c.id);return `<article class="tile${h?' have':''}" data-id="${esc(c.id)}">
+<button class="pic" type="button" data-zoom aria-label="Powiększ: ${esc(c.n)}">${sp(c)}</button>
+<h3>${esc(c.n)}</h3><div>${esc(c.s)}</div><div class="no">${esc([c.no,c.c,c.r].filter(Boolean).join(' · '))}</div>
+${c.a?'':price('EN','',c.lo,c.tr,c.ap,'brak ceny')}${price(c.a||'JP','jp',c.jlo,c.jtr,c.jap,'brak ceny')}
+${c.js?`<div>JP: ${esc(c.js)}</div>`:''}${c.also?`<div class="also">${esc(c.also)}</div>`:''}${c.note?`<div>${esc(c.note)}</div>`:''}
+<div class="acts"><button class="own" type="button" aria-pressed="${h}">Mam</button>${c.u?`<a class="cm" target="_blank" rel="noopener noreferrer" href="${esc(c.u)}">CM EN</a>`:''}${c.ju?`<a class="cm jp" target="_blank" rel="noopener noreferrer" href="${esc(c.ju)}">CM ${c.a||'JP'}</a>`:''}</div></article>`}
+
+const show=c=>p.own==='all'||(p.own==='have')===own.has(c.id);
+function hits(c){const q=$('q').value.trim().toLowerCase();return !q||[c.n,c.s,c.no,c.c,c.js].join(' ').toLowerCase().includes(q)}
+function head(){
+  $('arts').innerHTML=A.map(a=>`<button type="button" data-a="${a.k}" aria-pressed="${a.k===p.a}">${esc(a.short)}<small>${a.all.filter(c=>own.has(c.id)).length}/${a.all.length}</small></button>`).join('');
+  const a=cur(),h=a.all.filter(c=>own.has(c.id)),m=a.all.filter(c=>!own.has(c.id));
+  $('name').textContent=a.full;$('nHave').textContent=h.length+' z '+a.all.length;
+  $('nVal').textContent=eur(sum(h));$('nMiss').textContent=eur(sum(m));$('bar').style.width=100*h.length/a.all.length+'%';
+  document.querySelectorAll('section').forEach(s=>{const g=s.dataset.g===''?a.all:a.g[s.dataset.g].l;s.querySelector('header span').textContent=`${g.filter(c=>own.has(c.id)).length} z ${g.length}`});
+  $('own').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===p.own));
+}
+function render(){
+  const a=cur(),e=$('era').value;let G=a.g.map((g,i)=>({...g,i})).filter(g=>e===''||String(g.i)===e);
+  if(p.sort!=='date'){const l=G.flatMap(g=>g.l),f={desc:(x,y)=>(val(y)??-1)-(val(x)??-1),asc:(x,y)=>(val(x)??1e9)-(val(y)??1e9),name:(x,y)=>x.n.localeCompare(y.n,'en')}[p.sort];
+    G=[{t:e===''?'Wszystkie karty':G[0].t,d:'',i:e,l:[...l].sort(f)}]}
+  $('list').innerHTML=G.map(g=>{const l=g.l.filter(c=>show(c)&&hits(c));return l.length?`<section data-g="${g.i}"><header><h2>${esc(g.t)}</h2><span></span>${g.d?`<p>${esc(g.d)}</p>`:''}</header><div class="grid">${l.map(tile).join('')}</div></section>`:''}).join('')||empty();
+  watch();head();
+}
+const empty=()=>`<p class="empty">${p.own==='have'&&!$('q').value?'Nie ma tu jeszcze zaznaczonych kart.':p.own==='miss'&&!$('q').value?'Wszystkie karty z tej listy są już w kolekcji.':'Żadna karta nie pasuje do wyszukiwania.'}</p>`;
+function watch(){if(io)io.disconnect();document.querySelectorAll('#list .sp').forEach(e=>io?io.observe(e):paint(e))}
+function pick(k,keep){p.a=k;prefs();$('era').innerHTML='<option value="">Wszystkie serie</option>'+cur().g.map((g,i)=>`<option value="${i}">${esc(g.t)}</option>`).join('');$('q').value='';
+  const [y,m,d]=cur().upd.split('-');
+  $('info').textContent=`Najniższe oferty („low”) i średnie („trend”) z Cardmarket, stan z ${d}.${m}.${y}. Nie odświeżają się same. EN to wydanie międzynarodowe, JP japońskie. Karty wydane tylko w Azji liczą się w sumach zawsze po cenie azjatyckiej. Znak ≈ oznacza mniej pewne dopasowanie ceny.`;
+  render();if(!keep)scrollTo(0,0)}
+let tt;function toast(t,undo){const e=$('toast');e.firstElementChild.textContent=t;e.lastElementChild.hidden=!undo;e.lastElementChild.onclick=()=>{e.hidden=true;undo()};e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,6000)}
+function set(id,on){read();on?own.add(id):own.delete(id);store()}
+function mark(t){const id=t.dataset.id,on=!own.has(id);$('toast').hidden=true;set(id,on);
+  if(show(byId[id])){t.classList.toggle('have',on);t.querySelector('.own').setAttribute('aria-pressed',on)}
+  else{const s=t.closest('section');t.remove();if(!s.querySelector('.tile'))s.remove();if(!document.querySelector('.tile'))$('list').innerHTML=empty();
+    if(canSave)toast(byId[id].n+(on?': mam':': odznaczono'),()=>{set(id,!on);render()})}
+  head();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
+
+$('arts').onclick=e=>{const b=e.target.closest('button');if(b){history.replaceState(null,'','#'+b.dataset.a);pick(b.dataset.a)}};
+$('own').onclick=e=>{const b=e.target.closest('button');if(b){p.own=b.dataset.v;prefs();render()}};
+$('list').onclick=e=>{const t=e.target.closest('.tile');if(!t)return;if(e.target.closest('.own'))mark(t);
+  else if(e.target.closest('[data-zoom]')){const c=byId[t.dataset.id];$('dlgB').innerHTML=sp(c)+`<p><b>${esc(c.n)}</b><br>${esc([c.s,c.no,c.y].filter(Boolean).join(' · '))}</p>`;paint($('dlgB').firstChild);$('dlg').showModal()}};
+$('dlgX').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+let tq;$('q').oninput=()=>{clearTimeout(tq);tq=setTimeout(render,150)};
+$('era').onchange=render;for(const k of['sort','cur']){$(k).value=p[k];$(k).onchange=()=>{p[k]=$(k).value;prefs();render()}}
+addEventListener('hashchange',()=>{if(byHash())pick(byHash().k)});
+addEventListener('storage',e=>{if(e.key===LS){read();render()}});
+
+$('save').onclick=()=>{const d=new Date(),n=`moje-karty-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.txt`;
+  const u=URL.createObjectURL(new Blob([JSON.stringify({typ:'karty-mam',mam:[...own]},null,1)],{type:'text/plain'})),l=document.createElement('a');l.href=u;l.download=n;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),9000);toast(`Zapisano kopię: ${own.size} zaznaczonych kart.`)};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async()=>{const f=$('file').files[0];$('file').value='';if(!f)return;
+  try{const j=JSON.parse(await f.text());if(j.typ!=='karty-mam'||!Array.isArray(j.mam))throw 0;read();const add=j.mam.filter(i=>known.has(i)&&!own.has(i));add.forEach(i=>own.add(i));store();render();
+    if(canSave)toast(add.length?`Dodano zaznaczenia z kopii: ${add.length}.`:'Wszystko z tej kopii jest już zaznaczone.',add.length?()=>{read();add.forEach(i=>own.delete(i));store();render()}:null)}
+  catch(e){toast('To nie jest plik kopii z tej strony. Wybierz plik „moje-karty…”.')}};
+let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('install').hidden=false});
+$('install').onclick=async()=>{if(!ip)return;ip.prompt();await ip.userChoice;ip=null;$('install').hidden=true};
+addEventListener('appinstalled',()=>$('install').hidden=true);
+
+pick(p.a,true);
+async function offline(){
+  if(!('serviceWorker'in navigator)||!/^https?:$/.test(location.protocol))return;
+  const o=$('off');
+  try{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+    if(!navigator.serviceWorker.controller)await new Promise(r=>{navigator.serviceWorker.addEventListener('controllerchange',r,{once:true});setTimeout(r,4000)});
+    const go=async()=>{let n=0;const mine=[...new Set(cur().all.map(c=>Math.floor(c.i/6)))],q=[...mine,...D.sheets.keys()].filter((x,i,l)=>l.indexOf(x)===i);
+      const work=async()=>{while(q.length){const r=await fetch(D.sheets[q.shift()]);if(!r.ok)throw 0;await r.blob();o.textContent=`Zapisywanie zdjęć do użycia bez internetu: ${++n} z ${D.sheets.length}`}};
+      try{await Promise.all([work(),work(),work()]);o.textContent='Strona działa też bez internetu.'}catch(e){q.length=0;o.textContent='Nie wszystkie zdjęcia są jeszcze zapisane. Dokończą się przy następnym otwarciu z internetem.'}};
+    if(navigator.connection&&navigator.connection.saveData){o.innerHTML='';const b=document.createElement('button');b.className='btn alt';b.type='button';b.textContent=`Pobierz zdjęcia na później (${D.mb} MB)`;b.onclick=go;o.append(b)}else setTimeout(go,2500);
+  }catch(e){o.textContent=''}
+}
+if(document.readyState==='complete')offline();else addEventListener('load',offline);
+})();
+</script>
+</body>
+</html>
